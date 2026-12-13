@@ -275,7 +275,7 @@ Flickable {
       Repeater {
         model: [
           { key: "volume", max: 30 },
-          { key: "balance", max: 100 },
+          { key: "balance", max: 100, step: 10 },
           { key: "sidetone", max: 10 }
         ]
         delegate: Level {
@@ -284,6 +284,7 @@ Flickable {
           title: strings.t("control." + modelData.key)
           current: root.display(modelData.key) ?? 0
           maximum: modelData.max
+          step: modelData.step ?? 1
           balance: modelData.key === "balance"
           enabled: !root.busy
           onChanged: value => root.change(modelData.key, value)
